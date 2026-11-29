@@ -50,7 +50,8 @@ test('contacto: LinkedIn y email visibles, sin formularios', async ({ page }) =>
   await page.goto('/es/contacto/');
   await expect(page.getByRole('link', { name: 'saenzvillaltacelia@gmail.com' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'LinkedIn' }).first()).toBeVisible();
-  await expect(page.locator('form')).toHaveCount(0);
+  // The assistant widget has its own form; the contact page must not have any other.
+  await expect(page.locator('form:not(.assistant-form)')).toHaveCount(0);
 });
 
 test('las imágenes tienen texto alternativo', async ({ page }) => {
