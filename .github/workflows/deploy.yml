@@ -23,6 +23,11 @@ jobs:
   build:
     needs: test
     runs-on: ubuntu-latest
+    env:
+      # Public URL of the assistant API. Without it the widget is not rendered.
+      PUBLIC_ASSISTANT_URL: https://asistente.saenzvillaltacelia.com
+      # Public Turnstile site key (safe to commit). The secret key lives only on the server.
+      PUBLIC_TURNSTILE_SITEKEY: 0x4AAAAAAGYLK1B-xhBW0dm3
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6
