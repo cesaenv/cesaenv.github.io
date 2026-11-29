@@ -55,7 +55,7 @@ const text = {
     sourcesConsulted: 'Fuentes consultadas',
     error: 'No he podido responder. ¿Está en marcha el servidor del asistente?',
     blocked: 'Lo siento, estoy viendo el fútbol y no te puedo responder por ahora ⚽. Seguramente LaLiga ha bloqueado la conexión de tu operador con mi servidor.',
-    blockedLink: 'Compruébalo en hayahora.futbol',
+    blockedLink: 'Comprueba mi estado en hayahora.futbol',
     verifying: 'Verificando…',
     verifyError: 'No he podido verificar que eres una persona. Recarga la página e inténtalo de nuevo.',
   },
@@ -88,7 +88,7 @@ const text = {
     sourcesConsulted: 'Sources consulted',
     error: 'I could not answer. Is the assistant server running?',
     blocked: "Sorry, I'm watching the football and can't answer right now ⚽. LaLiga has most likely blocked your ISP's connection to my server.",
-    blockedLink: 'Check it on hayahora.futbol',
+    blockedLink: 'Check my status on hayahora.futbol',
     verifying: 'Verifying…',
     verifyError: 'I could not verify that you are human. Reload the page and try again.',
   },
@@ -709,8 +709,9 @@ const text = {
         if (error instanceof TypeError && error.status === undefined) {
           // fetch failed before any HTTP response: no connection to the server. On match days this is
           // usually an ISP blocking Cloudflare IPs, so point to the checker with the assistant's domain.
+          const domain = new URL(endpoint).hostname;
           const checker = new URL('https://hayahora.futbol/');
-          checker.hash = 'comprobador&domain=' + new URL(endpoint).hostname;
+          checker.hash = 'comprobador&domain=' + domain;
           const link = document.createElement('a');
           link.href = checker.href;
           link.target = '_blank';
