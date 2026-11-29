@@ -14,6 +14,8 @@ const projects = defineCollection({
         stack: z.array(z.string()).min(1),
         repo: z.url().optional(),
         demo: z.url().optional(),
+        // Texto del enlace de demo cuando "Web en vivo" no describe el destino (p. ej. una página de documentación).
+        demoLabel: z.string().optional(),
         image: image().optional(),
         imageAlt: z.string().optional(),
         // Proporción de la imagen de la tarjeta (16:10 por defecto).

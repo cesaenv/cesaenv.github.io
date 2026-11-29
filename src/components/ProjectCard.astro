@@ -14,7 +14,7 @@ interface Props {
 const { project, lang, eager = false, headingLevel = 3 } = Astro.props;
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
 const t = useTranslations(lang);
-const { title, summary, stack, repo, demo, image, imageAlt, gallery, aspect, mediaSide } =
+const { title, summary, stack, repo, demo, demoLabel, image, imageAlt, gallery, aspect, mediaSide } =
   project.data;
 const hasGallery = gallery !== undefined && gallery.length > 0;
 // Tamaño virtual en el que se dibujan las demos; se reduce al ancho de la tarjeta.
@@ -100,7 +100,7 @@ const href = demo ?? repo;
     </p>
     <p class="actions">
       {repo && <a href={repo} data-goatcounter-click={`repo-${slug}`}>{t('projects.repo')}</a>}
-      {demo && <a href={demo} data-goatcounter-click={`demo-${slug}`}>{t('projects.demo')}</a>}
+      {demo && <a href={demo} data-goatcounter-click={`demo-${slug}`}>{demoLabel ?? t('projects.demo')}</a>}
     </p>
   </div>
 </article>
